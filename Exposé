@@ -1,0 +1,383 @@
+# Exposé zur Bachelorarbeit
+
+**Arbeitstitel:** KI-gestützte Kodifizierung impliziten Planungswissens in der
+Belieferungsplanung von Montagehallen — eine Einzelfallstudie
+
+**Studiengang:** Betriebswirtschaftslehre, Schwerpunkt Produktion und Logistik
+**Praxispartner:** Mercedes-Benz (Werkslogistik)
+**Bearbeitungszeitraum:** 3 Monate
+**Stand:** August 2026
+
+---
+
+## 1. Problemaufriss
+
+Die Versorgung der Montagehallen eines Automobilwerks aus externen Lägern folgt einem
+zeitgesteuerten Fahrplan: Welches Lager beliefert welche Halle, zu welchem Zeitpunkt, mit
+welcher Ladung. Die Planung dieser Quellen-Senken-Beziehungen erfolgt im betrachteten
+Bereich bis heute über ein Excel-Werkzeug, das über Jahre hinweg von einem einzelnen
+Mitarbeiter entwickelt und fortlaufend erweitert wurde.
+
+Daraus ergibt sich ein doppeltes Problem.
+
+**Erstens ein Dokumentationsproblem.** Das Werkzeug bildet die Planungslogik in Formeln,
+Verknüpfungen und Tabellenstrukturen ab, ohne sie zu erklären. Warum an einer bestimmten
+Stelle ein Zeitpuffer aufgeschlagen wird, welche Halle unter welchen Bedingungen aus
+welchem Lager beliefert werden darf, welche Ausnahmen für einzelne Materialgruppen
+gelten — all das ist im Artefakt zwar wirksam, aber nicht lesbar. Der Zustand entspricht
+dem, was die Literatur als Schatten-IT beschreibt: eine fachlich unverzichtbare, aber
+weder dokumentierte noch qualitätsgesicherte Anwendung außerhalb der IT-Governance.
+
+**Zweitens ein Personenproblem.** Der wesentliche Teil der Planungslogik ist nicht im
+Werkzeug, sondern in den Köpfen weniger Personen gespeichert. Im betrachteten Bereich
+sind es vier: der Entwickler des Werkzeugs, ein intensiver Anwender mit tiefem
+Prozesswissen, sowie zwei weitere Mitarbeiter, die jeweils eigene, weniger umfangreiche
+Prozesse mit dem Werkzeug planen. Fällt einer dieser Wissensträger aus — durch
+Stellenwechsel, Krankheit oder Ruhestand —, ist die Planungsfähigkeit unmittelbar
+gefährdet. Die Belieferungsplanung ist versorgungskritisch: Ein fehlerhafter oder
+ausbleibender Fahrplan führt zu Materialmangel an der Linie.
+
+Dieses **Schlüsselpersonenrisiko** ist der betriebswirtschaftliche Kern der Arbeit. Die
+naheliegende Gegenmaßnahme — das Wissen dokumentieren — scheitert in der Praxis
+regelmäßig daran, dass sie aufwendig ist, das Tagesgeschäft nicht unterbricht und
+implizites Wissen sich der direkten Befragung entzieht: Experten wissen mehr, als sie zu
+sagen wissen.
+
+Parallel zu dieser Arbeit entsteht im Unternehmen ein Nachfolgewerkzeug, das das
+Excel-Alttool ablösen soll. Dessen Entwicklung ist **nicht** Gegenstand der Arbeit; sie
+liefert lediglich den praktischen Anlass, das Planungswissen überhaupt zu erheben, und
+wird im Ausblick aufgegriffen.
+
+**Forschungslücke.** Zur Externalisierung impliziten Wissens existiert eine breite
+Literatur, die überwiegend aus der Zeit vor generativer KI stammt. Zum Einsatz großer
+Sprachmodelle in der qualitativen Auswertung entsteht derzeit erst Literatur, meist mit
+methodischem Fokus und ohne betrieblichen Anwendungskontext. Die Verbindung beider
+Stränge — LLM-gestützte Kodifizierung als Maßnahme gegen Schlüsselpersonenrisiko in
+einem realen logistischen Planungsprozess — ist bislang kaum untersucht.
+
+---
+
+## 2. Forschungsfrage
+
+Nachfolgend stehen zwei Fassungen zur Auswahl. Sie unterscheiden sich darin, welcher
+Aspekt den Titel trägt — der betriebswirtschaftliche oder der methodische. **Das
+Forschungsdesign, das Feld und die Auswertung sind in beiden Fassungen identisch**; die
+Wahl betrifft ausschließlich Schwerpunktsetzung und Verortung.
+
+### Fassung A — betriebswirtschaftliche Zuspitzung
+
+> **Inwiefern kann das Schlüsselpersonenrisiko in der Belieferungsplanung von
+> Montagehallen durch KI-gestützte Wissenskodifizierung reduziert werden?**
+
+**Teilfragen**
+
+1. Worin besteht das Schlüsselpersonenrisiko im betrachteten Planungsprozess konkret —
+   welches Wissen ist im Alt-Werkzeug dokumentiert, welches ausschließlich
+   personengebunden?
+2. Inwiefern eignen sich Large Language Models dazu, implizites Planungswissen aus
+   Experteninterviews und dem gewachsenen Excel-Werkzeug in ein explizites Regelwerk zu
+   überführen?
+3. Wie bewerten die Wissensträger Korrektheit und Vollständigkeit des so entstandenen
+   Regelwerks?
+4. Welche Wissensarten entziehen sich der Kodifizierung — und welche organisatorischen
+   Maßnahmen bleiben daher erforderlich?
+
+**Einordnung.** Diese Fassung stellt das Fachproblem voran und macht die KI erkennbar zum
+Mittel, nicht zum Zweck. Sie ist im Schwerpunkt Produktion und Logistik unmittelbar
+anschlussfähig und erlaubt am Ende eine Handlungsempfehlung für das Unternehmen. Der
+methodische Beitrag ist in Teilfrage 2 vollständig enthalten, tritt aber im Titel zurück.
+
+### Fassung B — methodische Zuspitzung
+
+> **Inwiefern eignen sich Large Language Models dazu, implizites Planungswissen aus
+> Experteninterviews und einem gewachsenen Excel-Werkzeug in ein explizites, validiertes
+> Regelwerk zu überführen?**
+
+**Teilfragen**
+
+1. Welches Planungswissen ist im Alt-Werkzeug dokumentiert, welches ausschließlich
+   personengebunden?
+2. Welche Regeln extrahiert das Sprachmodell aus Transkripten und Artefakt — und welche
+   nicht?
+3. Wie bewerten die Wissensträger Korrektheit und Vollständigkeit des extrahierten
+   Regelwerks, und welche Rolle spielt dabei die Rolle des Befragten (Entwickler,
+   intensiver Anwender, Prozessbetreuer)?
+4. Inwiefern reduziert das kodifizierte Regelwerk das Schlüsselpersonenrisiko im
+   betrachteten Prozess?
+
+**Einordnung.** Diese Fassung stellt den methodischen Beitrag voran und ist damit schärfer
+abgrenzbar; das Schlüsselpersonenrisiko liefert Problemaufriss und Motivation. Sie ist
+näher an der Wirtschaftsinformatik, was je nach Erstprüfer Vorteil oder Nachteil ist.
+
+**Beide Fassungen beginnen bewusst mit „inwiefern".** Die Formulierung hält offen, ob und
+in welchem Umfang der Ansatz trägt. Ein teilweises oder negatives Ergebnis — etwa dass
+sich bestimmte Wissensarten der Kodifizierung entziehen — ist damit ein gültiges
+Ergebnis und kein Scheitern der Arbeit.
+
+### Abgrenzung
+
+Nicht Gegenstand der Arbeit sind:
+
+- die Entwicklung des Nachfolgewerkzeugs (nur Ausblick),
+- die Optimierung der Fahrpläne selbst (keine Verbesserung der Planungsqualität),
+- ein Vergleich verschiedener Sprachmodelle oder Prompting-Strategien,
+- die Übertragbarkeit auf andere Werke oder Bereiche (nur Diskussion).
+
+---
+
+## 3. Theoretische Verortung
+
+### 3.1 Implizites Wissen und seine Externalisierung
+
+Grundlage ist die Unterscheidung zwischen explizitem und implizitem Wissen nach
+**Polanyi** — implizites Wissen ist handlungsleitend, aber nicht ohne Weiteres
+artikulierbar. **Nonaka und Takeuchi** beschreiben mit dem SECI-Modell vier
+Umwandlungsformen; für diese Arbeit ist die **Externalisierung** (implizit → explizit)
+der zentrale Schritt. Ergänzend liefern **Probst, Raub und Romhardt** mit den Bausteinen
+des Wissensmanagements den Ordnungsrahmen, in dem Wissensbewahrung und Wissensverteilung
+als eigenständige Aufgaben erscheinen.
+
+Für die Erhebung selbst ist die Literatur zur **Knowledge Elicitation** aus der
+Expertensystemforschung relevant: Sie hat den Engpass, dass Experten ihr Wissen nicht
+vollständig verbalisieren können, früh beschrieben und Techniken dagegen entwickelt
+(strukturierte Interviews, Lautes Denken, Critical Decision Method).
+
+*Suchbegriffe für die Literaturrecherche:* tacit knowledge, knowledge externalization,
+SECI model, knowledge elicitation, knowledge acquisition bottleneck.
+
+### 3.2 Schlüsselpersonenrisiko und Wissensbewahrung
+
+Verortung im betrieblichen Risikomanagement: **Key-Person-Risk** beziehungsweise
+Personenabhängigkeit als operationelles Risiko, Wissensverlust durch Fluktuation und
+demografischen Wandel, betriebliches Kontinuitätsmanagement (Business Continuity, vgl.
+ISO 22301) sowie Wissenstransfer bei Stellenwechsel und Verrentung.
+
+*Suchbegriffe:* key person risk, knowledge retention, knowledge loss, expertise transfer,
+Wissensbewahrung, demografischer Wandel Wissenstransfer.
+
+### 3.3 Schatten-IT und Excel in betrieblichen Planungsprozessen
+
+Der Untersuchungsgegenstand ist ein Musterfall für **Schatten-IT**: fachlich
+unverzichtbar, außerhalb der IT-Governance gewachsen, undokumentiert. Die Literatur zu
+End-User Computing und zu Fehlerraten in Tabellenkalkulationen (Spreadsheet Error
+Research, u. a. Panko) begründet, warum der Ablösebedarf nicht nur ein
+Bequemlichkeitsargument ist.
+
+*Suchbegriffe:* shadow IT, end-user computing, spreadsheet errors, Excel operational risk.
+
+### 3.4 Belieferungsplanung im Automobilwerk
+
+Fachliche Einordnung des Gegenstands: Werksinterne Logistik und Materialbereitstellung,
+Belieferung aus externen Lägern, Taktung und Zeitfenstersteuerung, Just-in-Time und
+Just-in-Sequence als Rahmenbedingungen der Montageversorgung.
+
+*Suchbegriffe:* Inbound-Logistik Automobilindustrie, Materialbereitstellung Montage,
+Werksversorgung, Zeitfenstermanagement, milk run.
+
+### 3.5 Large Language Models in der qualitativen Forschung
+
+Aktueller und noch junger Forschungsstand: LLM-gestützte Kodierung von Interviewmaterial,
+Fragen der Zuverlässigkeit und Reproduzierbarkeit, Halluzinationsrisiko, Human-in-the-Loop
+als Qualitätssicherung, sowie die methodische Debatte, ob und unter welchen Bedingungen
+maschinelle Auswertung menschliche Kodierung ersetzen oder ergänzen kann.
+
+*Hinweis:* Dieses Feld entwickelt sich schnell. Für diesen Abschnitt sollten überwiegend
+Quellen der letzten drei Jahre verwendet und der Rechercheschluss im Text ausgewiesen
+werden.
+
+*Suchbegriffe:* LLM qualitative coding, GPT thematic analysis, AI-assisted content
+analysis, human-in-the-loop qualitative research.
+
+---
+
+## 4. Forschungsdesign
+
+### 4.1 Ansatz
+
+Qualitative **Einzelfallstudie** in einem Bereich der Werkslogistik. Die Fallauswahl ist
+nicht repräsentativ, sondern gegenstandsbezogen: Der Fall ist gerade deshalb aufschluss-
+reich, weil die Wissenskonzentration hier besonders ausgeprägt ist. Die Grenzen der
+Verallgemeinerbarkeit werden in der Diskussion explizit behandelt.
+
+Das Design ist **dreistufig**. Entscheidend ist, dass die dritte Stufe die zweite prüft —
+das Ergebnis der KI-Auswertung wird nicht als richtig unterstellt, sondern von den
+Wissensträgern bewertet.
+
+### 4.2 Stufe 1 — Erhebung
+
+**a) Dokumentenanalyse des Alt-Werkzeugs.** Systematische Auswertung der Excel-Datei:
+Tabellenstruktur, Formellogik, Verknüpfungen, Kommentare, benannte Bereiche, historische
+Versionsstände soweit vorhanden. Ergebnis ist eine Bestandsaufnahme dessen, was
+dokumentiert *ist* — und damit zugleich die Negativfolie für das, was nur in den Köpfen
+existiert (Teilfrage 1).
+
+**b) Vier leitfadengestützte Experteninterviews.** Halbstrukturiert, je 60 bis 90 Minuten,
+mit Einwilligung aufgezeichnet und transkribiert. Zur Hebung impliziter Anteile werden
+gezielt Techniken eingesetzt, die über die direkte Frage hinausgehen: Nachfragen an
+konkreten Fällen („zeigen Sie mir den letzten Fahrplan, den Sie geändert haben — warum
+so?"), Konfrontation mit auffälligen Stellen aus der Dokumentenanalyse, sowie Fragen nach
+Ausnahmen und Störfällen, in denen sich Faustregeln typischerweise zeigen.
+
+### 4.3 Stufe 2 — LLM-gestützte Auswertung
+
+Transkripte und die Ergebnisse der Dokumentenanalyse werden über den intern freigegebenen
+Sprachmodell-Dienst des Unternehmens ausgewertet. Ziel ist ein **explizites Regelwerk**:
+eine strukturierte Sammlung von Planungsregeln in einheitlicher Form (Regel-ID,
+Bedingung, Konsequenz, Geltungsbereich, Quelle, Konfidenz).
+
+Methodisch entscheidend ist die **Nachvollziehbarkeit**: Jede extrahierte Regel muss auf
+ihre Quelle rückführbar sein (Transkriptstelle beziehungsweise Zelle/Formel). Regeln ohne
+Quellenbeleg werden als potenzielle Halluzination markiert und in der Validierung
+gesondert behandelt. Der eingesetzte Dienst, die Prompts und der Ablauf werden im
+Methodenkapitel vollständig dokumentiert, damit die Auswertung nachvollziehbar bleibt.
+
+### 4.4 Stufe 3 — Kommunikative Validierung
+
+Zweite Gesprächsrunde mit denselben vier Personen. Jede Person erhält den für ihren
+Bereich relevanten Teil des Regelwerks und bewertet jede Regel:
+
+- **bestätigt** — korrekt und so anwendbar,
+- **korrigiert** — im Kern richtig, aber fehlerhaft in Bedingung oder Konsequenz,
+- **verworfen** — falsch oder nicht existent,
+- **nicht beurteilbar** — außerhalb des eigenen Bereichs.
+
+Zusätzlich wird offen erhoben, welche Regeln **fehlen**. Diese Ergänzungen sind das
+inhaltlich wertvollste Ergebnis: Sie zeigen genau jenes Wissen, das weder das Werkzeug
+noch das Interview noch die maschinelle Auswertung erfasst hat.
+
+Die kommunikative Validierung ist in der qualitativen Sozialforschung als
+Gütekriterium etabliert und liefert hier zugleich die Datengrundlage für die Bewertung.
+
+### 4.5 Rolle des Nachfolgewerkzeugs
+
+Das entstehende Tool wird **nicht** in das Forschungsdesign eingebunden. Es ist weder
+Erhebungsinstrument noch Evaluationsgegenstand. Damit ist die Arbeit von seinem
+Projektfortschritt entkoppelt — eine Verzögerung dort gefährdet die Bearbeitung nicht.
+Im Ausblick wird dargestellt, wie das validierte Regelwerk in die Spezifikation des
+Nachfolgewerkzeugs eingeht.
+
+---
+
+## 5. Interviewplan
+
+Vier Personen, zwei Runden, insgesamt acht Termine. Die Rollen unterscheiden sich deutlich
+und werden im Leitfaden differenziert — das erlaubt zugleich eine **Triangulation**:
+Aussagen zur selben Regel aus verschiedenen Rollen können gegeneinander gehalten werden.
+
+| Person | Rolle | Schwerpunkt Runde 1 | Schwerpunkt Runde 2 |
+|---|---|---|---|
+| A | Entwickler des Alt-Werkzeugs | Entstehungslogik, Konstruktionsentscheidungen, eingebaute Sonderfälle und Workarounds, bewusst nicht abgebildete Fälle | Vollständigkeit des Regelwerks gegenüber der Werkzeuglogik |
+| B | Intensiver Anwender, tiefes Prozesswissen | Gelebte Planungspraxis, Abweichungen vom Werkzeug, Erfahrungsregeln, Umgang mit Störungen | Korrektheit der Regeln in der Anwendung, fehlende Praxisregeln |
+| C | Prozessbetreuer, geringerer Nutzungsumfang | Eigene Prozessvariante, abweichende Randbedingungen | Übertragbarkeit der Regeln auf den eigenen Bereich |
+| D | Prozessbetreuer, geringerer Nutzungsumfang | Eigene Prozessvariante, abweichende Randbedingungen | Übertragbarkeit der Regeln auf den eigenen Bereich |
+
+**Reihenfolge Runde 1:** A zuerst (liefert die Struktur des Werkzeugs), dann B (prüft und
+ergänzt aus der Praxis), dann C und D (erweitern um Prozessvarianten). So kann jedes
+Gespräch die Erkenntnisse des vorherigen aufgreifen.
+
+**Hinweis zur Terminplanung:** Acht Termine mit vier Personen im laufenden Betrieb sind
+der kritische Pfad der Arbeit. Termine sollten unmittelbar nach Anmeldung der Arbeit
+verbindlich vereinbart werden, beide Runden gleich mit.
+
+---
+
+## 6. Evaluation und Kennzahlen
+
+Bei vier Befragten ist keine statistische Auswertung möglich und auch nicht beabsichtigt.
+Der quantifizierbare Anteil entsteht nicht aus der Zahl der Personen, sondern aus der
+**Zahl der bewerteten Regeln** — bei einem gewachsenen Planungswerkzeug ist mit einer
+zwei- bis dreistelligen Regelzahl zu rechnen.
+
+Aus der Validierungsrunde werden folgende Kennzahlen gebildet:
+
+| Kennzahl | Definition | Aussage |
+|---|---|---|
+| Bestätigungsquote | bestätigte Regeln / bewertete Regeln | Präzision der Extraktion |
+| Korrekturquote | korrigierte Regeln / bewertete Regeln | Teilweise brauchbare Extraktion |
+| Fehlerquote | verworfene Regeln / bewertete Regeln | Halluzinations- und Fehlerrisiko |
+| Ergänzungsquote | von Experten ergänzte Regeln / Gesamtregelwerk | Abdeckungslücke des Verfahrens |
+| Quellenanteil Artefakt vs. Interview | Herkunft der bestätigten Regeln | Beitrag der beiden Erhebungswege |
+| Rollenspezifische Abdeckung | bestätigte Regeln je Rolle | Wo sitzt welches Wissen |
+
+Ergänzend **qualitativ**: eine Typologie der Regeln, die sich der Kodifizierung entziehen
+(etwa situatives Ermessen, informelle Absprachen mit anderen Bereichen, Erfahrungswissen
+über einzelne Lieferanten). Diese Typologie beantwortet Teilfrage 4 und ist der
+theoretisch anschlussfähigste Teil des Ergebnisses.
+
+---
+
+## 7. Gliederungsentwurf
+
+Richtwert 50 Seiten Textteil; anzupassen an die Prüfungsordnung.
+
+| Kap. | Inhalt | Seiten |
+|---|---|---|
+| 1 | **Einleitung** — Problemstellung, Zielsetzung, Forschungsfrage, Aufbau | 4 |
+| 2 | **Theoretische Grundlagen** | 14 |
+| 2.1 | Implizites Wissen und Externalisierung (Polanyi, SECI, Probst) | 5 |
+| 2.2 | Schlüsselpersonenrisiko und Wissensbewahrung | 3 |
+| 2.3 | Schatten-IT und Excel in Planungsprozessen | 3 |
+| 2.4 | Large Language Models in der qualitativen Auswertung | 3 |
+| 3 | **Untersuchungsgegenstand** — Belieferungsplanung, Alt-Werkzeug, Rollen | 7 |
+| 4 | **Methodisches Vorgehen** — Fallstudiendesign, Erhebung, LLM-Auswertung inkl. Dienst und Prompting, Validierung, Gütekriterien und Grenzen | 9 |
+| 5 | **Ergebnisse** — Dokumentenanalyse, extrahiertes Regelwerk, Validierungsergebnis mit Kennzahlen, Typologie des nicht kodifizierbaren Wissens | 12 |
+| 6 | **Diskussion** — Beantwortung der Teilfragen, Rückbindung an die Theorie, kritische Würdigung, Handlungsempfehlung, Grenzen | 8 |
+| 7 | **Fazit und Ausblick** — inkl. Übergang zum Nachfolgewerkzeug | 3 |
+
+Anhang: Interviewleitfäden, Kategoriensystem/Regelschema, eingesetzte Prompts,
+anonymisiertes Regelwerk, Validierungsbögen.
+
+---
+
+## 8. Zeitplan (3 Monate)
+
+Die Toolentwicklung läuft parallel, ist aber vom kritischen Pfad der Arbeit entkoppelt.
+
+| Woche | Arbeit | Parallel |
+|---|---|---|
+| 1 | Anmeldung, Erstprüfergespräch, **alle acht Interviewtermine verbindlich vereinbaren** | Toolentwicklung |
+| 2–3 | Literaturrecherche, Kapitel 2 im Rohentwurf | Toolentwicklung |
+| 3–4 | Dokumentenanalyse Alt-Werkzeug, Interviewleitfäden erstellen | Toolentwicklung |
+| 5–6 | **Interviewrunde 1** (A, B, C, D), Transkription | Toolentwicklung |
+| 7 | LLM-gestützte Auswertung, Regelwerk erstellen, Quellenbelege prüfen | Toolentwicklung |
+| 8–9 | **Interviewrunde 2** (Validierung), Kapitel 3 und 4 schreiben | Toolentwicklung |
+| 10 | Auswertung der Validierung, Kennzahlen, Kapitel 5 | Toolentwicklung |
+| 11 | Kapitel 6 und 7, Diskussion und Handlungsempfehlung | Toolentwicklung |
+| 12 | Überarbeitung, Korrektorat, Formalia, Abgabe | — |
+
+**Puffer:** Der Plan enthält kaum Reserve. Realistisch ist eine Woche Verzug durch
+Terminverschiebungen bei den Interviews. Gegenmaßnahme: Kapitel 2 vollständig vorziehen,
+solange die Termine noch ausstehen.
+
+**Größtes Risiko:** Ausfall oder Verschiebung eines Interviewtermins in Runde 2. Da die
+Validierung das Kernergebnis liefert, ist sie nicht verzichtbar. Ersatztermine sollten
+von vornherein mit eingeplant werden.
+
+---
+
+## 9. Organisatorisches
+
+- **Sperrvermerk.** Mit dem Praxispartner klären und gegebenenfalls in die Arbeit
+  aufnehmen. Betrifft Werksbezeichnungen, Mengengerüste, Lieferantennamen.
+- **Anonymisierung.** Die vier Personen erscheinen ausschließlich als A, B, C, D. Bei
+  n=4 und klar unterscheidbaren Rollen ist eine Reidentifikation innerhalb des Bereichs
+  praktisch nicht auszuschließen — die Beteiligten sollten darauf hingewiesen werden.
+- **Einwilligung.** Schriftliche Einwilligung zur Aufzeichnung und Transkription vor dem
+  ersten Termin einholen; Zweck, Speicherdauer und Löschung benennen.
+- **LLM-Dienst.** Vor Beginn der Auswertung schriftlich bestätigen lassen, dass der
+  intern freigegebene Dienst für Interviewtranskripte mit Personenbezug genutzt werden
+  darf. Genaue Bezeichnung und Version des Dienstes für das Methodenkapitel festhalten.
+- **Datenhaltung.** Transkripte und Original-Excels verbleiben in der
+  Unternehmensumgebung; in die Arbeit gehen nur anonymisierte Auszüge ein.
+
+---
+
+## 10. Offene Punkte für das Erstprüfergespräch
+
+1. **Wahl zwischen Fassung A und B** der Forschungsfrage (Abschnitt 2).
+2. Ist der Einsatz eines Sprachmodells als Auswertungsinstrument methodisch akzeptiert,
+   und in welchem Umfang ist eine ergänzende manuelle Kodierung gewünscht?
+3. Genügt die kommunikative Validierung als Gütekriterium, oder wird zusätzlich ein
+   Intercoder-Vergleich erwartet?
+4. Ist eine Einzelfallstudie mit n=4 im Studiengang üblich und akzeptiert?
+5. Sind Seitenumfang und Gliederungstiefe (Abschnitt 7) so passend?
