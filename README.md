@@ -11,7 +11,11 @@ mit Literatur für die BA auf zu bauen.
 | Datei / Ordner | Inhalt |
 |---|---|
 | `Exposé` | Exposé zur Bachelorarbeit, Stand August 2026 |
+| `ERGEBNISSE.md` | **Ergebnisbericht der Literaturrecherche** — Kennzahlen, Kernliteratur, Befunde mit Konsequenzen für das Exposé, nächste Schritte |
 | `Literatur/` | Kommentierte Literaturbibliothek zu Kapitel 3 des Exposés |
+
+**Einstieg:** `ERGEBNISSE.md` fasst die Recherche auf zwei bis drei Seiten zusammen und
+verweist in die Detaildateien.
 
 ## Literaturbibliothek
 
