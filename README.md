@@ -1,4 +1,4 @@
-Expose Bachelorarbeit 
+##Expose Bachelorarbeit##
 
 Es werden zwei Forschungsfragen 
 formuliert. 
